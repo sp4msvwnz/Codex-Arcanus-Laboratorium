@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+.AppleDouble
+
+
+# Credentials and Secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.ssh/
+.zsh_history
+
+# Private Data
+*.log
+Private/
+Secrets/
+Backups/
+
+#Python
+__pycache__/
+.venv/
+
+# JavaScript
+node_modules/
+
+#Compiled files
+
+*.o
+*.out
+*.class
+build/
+dist/
+
+
+# Virtual Machines
+*.utm
+*.iso
+*.qcow2
+*.vmdk
