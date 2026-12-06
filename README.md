@@ -10,7 +10,8 @@ Through knowledge, toward power.
 
 ---
 
-![Status](https://img.shields.io/badge/Status-In Development-BB9AF7?stylel=for-the-badge)
+
+![Status](https://img.shields.io/badge/Status-In_Perpetua_Evolutione-BB9AF7?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-7AA2F7?style=for-the-badge)
 ![Discipline](https://img.shields.io/badge/Discipline-Computer_Science-9ECE6A?style=for-the-badge)
 
