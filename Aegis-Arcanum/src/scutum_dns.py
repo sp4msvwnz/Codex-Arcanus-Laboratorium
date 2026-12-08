@@ -23,12 +23,13 @@ if __package__:
     from .scutum import load_policy, evaluate_domain
 else:
     from scutum import load_policy, evaluate_domain
-
+if __package__:
+    from .silentium import resolve as doh_resolve
+else:
+    from silentium import resolve as doh_resolve
 
 HOST = "127.0.0.1"
 PORT = 5300
-UPSTREAM = "1.1.1.1"
-TIMEOUT = 3
 
 
 def error_reply(request, code):
@@ -52,34 +53,7 @@ def error_reply(request, code):
 
 def forward_query(domain, qtype):
 
-    query = DNSRecord.question(
-        domain + ".",
-        QTYPE[qtype]
-    )
-
-    packet = query.send(
-        UPSTREAM,
-        port=53,
-        tcp=True,
-        timeout=TIMEOUT
-    )
-
-    response = DNSRecord.parse(packet)
-
-    if (
-        response.header.id != query.header.id
-        or response.header.qr != 1
-        or response.header.opcode != 0
-        or len(response.questions) != 1
-        or response.q != query.q
-        or response.header.tc
-    ):
-
-        raise ValueError("Invalid upstream response")
-
-    return response
-
-
+    return doh_resolve(domain, qtype)
 class ScutumResolver(BaseResolver):
 
     def __init__(self, rules, live=False):
@@ -225,7 +199,7 @@ def main():
     parser.add_argument(
         "--live",
         action="store_true",
-        help="Forward allowed queries to 1.1.1.1"
+        help="Forward allowed queries over HTTPS"
     )
 
     args = parser.parse_args()
@@ -263,11 +237,15 @@ def main():
     )
 
     if args.live:
-        print(f"Upstream DNS: {UPSTREAM}")
-        print("Warning: upstream DNS is unencrypted")
 
-    print("System DNS configuration: Unchanged")
-    print("Press CTRL+C to terminate.")
+         print("Upstream: Cloudflare DoH")
+      
+         print("Transport: HTTPS / TLS")
+
+         print("Certificate verification: Enabled")
+         print("Plaintext fallback: Disabled")
+         print("System DNS configuration: Unchanged")
+         print("Press CTRL+C to terminate.")
 
     try:
 
