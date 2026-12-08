@@ -298,3 +298,106 @@ async function refresh() {
 
 refresh();
 
+async function analyzeDomain(event) {
+
+    event.preventDefault();
+
+    const domain =
+        element("scutum-domain").value.trim();
+
+    const button = element("scutum-button");
+    const decision = element("scutum-decision");
+
+    button.disabled = true;
+
+    decision.textContent = "ANALYZING...";
+    decision.className = "";
+
+    element("scutum-normalized").textContent =
+        "Domain: --";
+
+    element("scutum-rule").textContent =
+        "Matched rule: --";
+
+    element("scutum-count").textContent =
+        "Policy count: --";
+
+    element("scutum-policies").replaceChildren();
+
+    try {
+
+        const query = new URLSearchParams({
+            domain: domain
+        });
+
+        const response = await fetch(
+            `/api/scutum?${query}`,
+            {
+                cache: "no-store",
+
+                headers: {
+                    "X-Aegis-Client": "Visorium"
+                },
+
+                signal: AbortSignal.timeout(5000)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error ?? "Analysis failed"
+            );
+        }
+
+        decision.textContent =
+            result.decision.replaceAll("_", " ");
+
+        decision.className =
+            result.decision === "WOULD_BLOCK"
+            ? "scutum-blocked"
+            : "scutum-allowed";
+
+        element("scutum-normalized").textContent =
+            `Domain: ${result.domain}`;
+
+        element("scutum-rule").textContent =
+            `Matched rule: ${result.matched_rule ?? "None"}`;
+
+        element("scutum-count").textContent =
+            `Policy count: ${result.policy_count}`;
+
+        const policies = element("scutum-policies");
+
+        for (const rule of result.policies) {
+
+            const item = document.createElement("li");
+
+            item.textContent = rule;
+
+            policies.appendChild(item);
+        }
+
+    } catch (error) {
+
+        decision.textContent = "ANALYSIS UNAVAILABLE";
+
+        decision.className = "security-warning";
+
+        element("scutum-rule").textContent =
+            error.message;
+
+    } finally {
+
+        button.disabled = false;
+    }
+}
+
+
+element("scutum-form").addEventListener(
+    "submit",
+    analyzeDomain
+);
+

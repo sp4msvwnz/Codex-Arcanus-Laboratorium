@@ -9,6 +9,9 @@ from archivum import analyze_connections
 from oculus import get_snapshot
 
 
+from urllib.parse import parse_qs
+from scutum import load_policy, evaluate_domain
+
 HOST = "127.0.0.1"
 PORT = 8765
 
@@ -53,13 +56,85 @@ class VisoriumHandler(BaseHTTPRequestHandler):
             json.dumps(data).encode("utf-8"),
             "application/json"
         )
+    
+    def handle_scutum(self):
+
+        if self.headers.get("X-Aegis-Client") != "Visorium":
+
+            self.send_json(
+                403,
+                {"error": "Forbidden request"}
+            )
+            return
+
+        try:
+
+            query = self.path.partition("?")[2]
+
+            parameters = parse_qs(
+                query,
+                keep_blank_values=True,
+                strict_parsing=True,
+                max_num_fields=2
+            )
+
+            if set(parameters) != {"domain"}:
+
+                raise ValueError("Domain required")
+
+            domains = parameters["domain"]
+
+            if len(domains) != 1:
+
+                raise ValueError("Invalid domain request")
+
+            domain = domains[0]
+
+        except ValueError:
+
+            self.send_json(
+                400,
+                {"error": "Invalid request"}
+            )
+            return
+
+        try:
+
+            rules = load_policy()
+
+        except (OSError, ValueError):
+
+            self.send_json(
+                500,
+                {"error": "Security policy unavailable"}
+            )
+            return
+
+        try:
+
+            result = evaluate_domain(domain, rules)
+
+        except ValueError:
+
+            self.send_json(
+                400,
+                {"error": "Invalid domain"}
+            )
+            return
+
+        result["policy_count"] = len(rules)
+        result["policies"] = list(rules)
+
+        self.send_json(200, result)
 
     def do_GET(self):
 
         if self.headers.get("Host") != f"{HOST}:{PORT}":
             self.send_json(403, {"error": "Forbidden host"})
             return
-
+        if self.path.partition("?")[0] == "/api/scutum":
+            self.handle_scutum()
+            return
         if self.path == "/api/snapshot":
 
             if self.headers.get("X-Aegis-Client") != "Visorium":

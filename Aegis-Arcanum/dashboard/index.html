@@ -160,10 +160,72 @@
 
 </section>
 
+<section class="panel">
+
+    <p class="eyebrow">
+        SCUTUM DEFENSIVE ENGINE
+    </p>
+
+    <h2>Domain Security</h2>
+
+    <p>
+        Evaluate a domain against local security policies.
+    </p>
+
+    <p class="security-warning">
+        Simulation mode — enforcement disabled
+    </p>
+
+    <form id="scutum-form">
+
+        <label for="scutum-domain">
+            Domain name
+        </label>
+
+        <div class="scutum-controls">
+
+            <input
+                id="scutum-domain"
+                type="text"
+                placeholder="example.test"
+                maxlength="254"
+                autocomplete="off"
+                spellcheck="false"
+                required
+            >
+
+            <button id="scutum-button" type="submit">
+                ANALYZE
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="scutum-result">
+
+        <h3 id="scutum-decision">
+            Awaiting inspection
+        </h3>
+
+        <p id="scutum-normalized">Domain: --</p>
+
+        <p id="scutum-rule">Matched rule: --</p>
+
+        <p id="scutum-count">Policy count: --</p>
+
+    </div>
+
+    <h3>Configured Security Policies</h3>
+
+    <ul id="scutum-policies"></ul>
+
+</section>
+
     </main>
 
     <footer>
-        AEGIS ARCANUM v0.2.4 |
+        AEGIS ARCANUM v0.3.1 |
         Local monitoring |
         VPN protection not implemented
     </footer>

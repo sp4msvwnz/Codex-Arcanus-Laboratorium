@@ -155,3 +155,68 @@ footer {
     color: #a9b1d6;
 }
 
+/* SCUTUM DEFENSIVE ENGINE */
+
+.scutum-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+#scutum-domain {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    background: #16161e;
+    color: #c0caf5;
+    border: 1px solid #343b58;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+#scutum-domain:focus {
+    outline: 2px solid #bb9af7;
+}
+
+#scutum-button {
+    padding: 14px 24px;
+    background: #bb9af7;
+    color: #16161e;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#scutum-button:hover {
+    background: #d0b8ff;
+}
+
+#scutum-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.scutum-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #16161e;
+    border: 1px solid #343b58;
+    border-radius: 10px;
+}
+
+.scutum-blocked {
+    color: #f7768e;
+}
+
+.scutum-allowed {
+    color: #9ece6a;
+}
+
+#scutum-policies {
+    color: #bb9af7;
+    line-height: 2;
+}
+
