@@ -401,3 +401,139 @@ element("scutum-form").addEventListener(
     analyzeDomain
 );
 
+
+async function investigateDomain(event) {
+
+    event.preventDefault();
+
+    const domain =
+        element("oraculum-domain").value.trim();
+
+    const consent = element("oraculum-consent");
+    const button = element("oraculum-button");
+
+    const classification =
+        element("oraculum-classification");
+
+    const categories = [
+        "malicious",
+        "suspicious",
+        "harmless",
+        "undetected"
+    ];
+
+    if (!consent.checked) {
+        return;
+    }
+
+    button.disabled = true;
+    consent.checked = false;
+
+    classification.textContent = "INVESTIGATING...";
+    classification.className = "";
+
+    element("oraculum-status").textContent =
+        "Requesting intelligence";
+
+    element("oraculum-source").textContent =
+        "Source: --";
+
+    element("oraculum-date").textContent =
+        "Last analysis: --";
+
+    for (const category of categories) {
+
+        element(
+            `oraculum-${category}`
+        ).textContent = "--";
+    }
+
+    try {
+
+        const response = await fetch(
+            "/api/oraculum",
+            {
+                method: "POST",
+
+                cache: "no-store",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Aegis-Client": "Visorium"
+                },
+
+                body: JSON.stringify({
+                    domain: domain,
+                    authorized: true
+                }),
+
+                signal: AbortSignal.timeout(20000)
+            }
+        );
+
+        const report = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                report.error ?? "Lookup failed"
+            );
+        }
+
+        classification.textContent =
+            report.classification.replaceAll("_", " ");
+
+        classification.className =
+            report.malicious > 0
+            ? "scutum-blocked"
+            : report.suspicious > 0
+            ? "security-warning"
+            : "oraculum-neutral";
+
+        for (const category of categories) {
+
+            element(
+                `oraculum-${category}`
+            ).textContent = report[category];
+        }
+
+        element("oraculum-status").textContent =
+            report.cached
+            ? "Status: Cached report"
+            : "Status: Retrieved from API";
+
+        element("oraculum-source").textContent =
+            `Source: ${report.source}`;
+
+        const date = report.last_analysis_date
+            ? new Date(
+                report.last_analysis_date * 1000
+            ).toLocaleString()
+            : "Unavailable";
+
+        element("oraculum-date").textContent =
+            `Last analysis: ${date}`;
+
+    } catch (error) {
+
+        classification.textContent =
+            "INTELLIGENCE UNAVAILABLE";
+
+        classification.className =
+            "security-warning";
+
+        element("oraculum-status").textContent =
+            error.message;
+
+    } finally {
+
+        button.disabled = false;
+    }
+}
+
+
+element("oraculum-form").addEventListener(
+    "submit",
+    investigateDomain
+);
+

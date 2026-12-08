@@ -12,8 +12,10 @@ from urllib.request import (
 
 from urllib.error import HTTPError, URLError
 
-from .scutum import normalize_domain
-
+if __package__:
+    from .scutum import normalize_domain
+else:
+    from scutum import normalize_domain
 
 API_URL = "https://www.virustotal.com/api/v3/domains/"
 

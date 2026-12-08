@@ -222,6 +222,90 @@
 
 </section>
 
+<section class="panel">
+
+    <p class="eyebrow">
+        ORACULUM THREAT INTELLIGENCE
+    </p>
+
+    <h2>External Domain Reputation</h2>
+
+    <p class="security-warning">
+        Only submit public, non-confidential domains.
+        Queries may be shared by VirusTotal.
+    </p>
+
+    <form id="oraculum-form">
+
+        <div class="scutum-controls">
+
+            <input
+                id="oraculum-domain"
+                type="text"
+                placeholder="example.com"
+                maxlength="254"
+                autocomplete="off"
+                spellcheck="false"
+                required
+            >
+
+            <button id="oraculum-button" type="submit">
+                INVESTIGATE
+            </button>
+
+        </div>
+
+        <label>
+            <input
+                type="checkbox"
+                id="oraculum-consent"
+                required
+            >
+            I authorize an external VirusTotal lookup.
+        </label>
+
+    </form>
+
+    <div class="scutum-result">
+
+        <h3 id="oraculum-classification">
+            Awaiting intelligence
+        </h3>
+
+        <p id="oraculum-status">Status: Idle</p>
+
+        <div class="metrics">
+
+            <article class="card">
+                <p>MALICIOUS</p>
+                <h2 id="oraculum-malicious">--</h2>
+            </article>
+
+            <article class="card">
+                <p>SUSPICIOUS</p>
+                <h2 id="oraculum-suspicious">--</h2>
+            </article>
+
+            <article class="card">
+                <p>HARMLESS</p>
+                <h2 id="oraculum-harmless">--</h2>
+            </article>
+
+            <article class="card">
+                <p>UNDETECTED</p>
+                <h2 id="oraculum-undetected">--</h2>
+            </article>
+
+        </div>
+
+        <p id="oraculum-source">Source: --</p>
+
+        <p id="oraculum-date">Last analysis: --</p>
+
+    </div>
+
+</section>
+
     </main>
 
     <footer>

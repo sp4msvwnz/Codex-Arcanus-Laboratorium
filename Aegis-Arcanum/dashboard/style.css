@@ -220,3 +220,66 @@ footer {
     line-height: 2;
 }
 
+/* ORACULUM THREAT INTELLIGENCE */
+
+#oraculum-domain {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px;
+    background: #16161e;
+    color: #c0caf5;
+    border: 1px solid #343b58;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+#oraculum-domain:focus {
+    outline: 2px solid #bb9af7;
+}
+
+#oraculum-button {
+    padding: 14px 24px;
+    background: #bb9af7;
+    color: #16161e;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#oraculum-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#oraculum-consent {
+    accent-color: #bb9af7;
+}
+
+#oraculum-malicious {
+    color: #f7768e;
+}
+
+#oraculum-suspicious {
+    color: #e0af68;
+}
+
+#oraculum-harmless {
+    color: #9ece6a;
+}
+
+#oraculum-undetected {
+    color: #a9b1d6;
+}
+
+.oraculum-neutral {
+    color: #a9b1d6;
+}
+
+#oraculum-date,
+#oraculum-source {
+    font-size: 12px;
+    color: #a9b1d6;
+}
+

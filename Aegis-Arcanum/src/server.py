@@ -1,4 +1,5 @@
-
+import getpass
+import sys
 import json
 import subprocess
 from pathlib import Path
@@ -7,7 +8,7 @@ from http.server import ThreadingHTTPServer
 from threading import Lock
 from archivum import analyze_connections
 from oculus import get_snapshot
-
+from oraculum_service import (ReputationService, ServiceError)
 
 from urllib.parse import parse_qs
 from scutum import load_policy, evaluate_domain
@@ -26,7 +27,7 @@ FILES = {
     "/app.js": ("app.js", "text/javascript")
 }
 
-
+ORACULUM = ReputationService()
 class VisoriumHandler(BaseHTTPRequestHandler):
 
     def respond(self, status, content, content_type):
@@ -126,6 +127,99 @@ class VisoriumHandler(BaseHTTPRequestHandler):
         result["policies"] = list(rules)
 
         self.send_json(200, result)
+    
+    def do_POST(self):
+
+        if (
+            self.headers.get("Host")
+            != "127.0.0.1:8765"
+            or self.headers.get("Origin")
+            != "http://127.0.0.1:8765"
+            or self.headers.get("X-Aegis-Client")
+            != "Visorium"
+        ):
+
+            self.send_json(
+                403,
+                {"error": "Forbidden request"}
+            )
+            return
+
+        if self.path != "/api/oraculum":
+
+            self.send_json(
+                404,
+                {"error": "Unknown endpoint"}
+            )
+            return
+
+        if (
+            self.headers.get("Content-Type")
+            != "application/json"
+            or self.headers.get("Transfer-Encoding")
+        ):
+
+            self.send_json(
+                415,
+                {"error": "JSON required"}
+            )
+            return
+
+        try:
+
+            length = int(
+                self.headers.get("Content-Length", "0")
+            )
+
+            if not 0 < length <= 2048:
+
+                raise ValueError("Invalid request size")
+
+            self.connection.settimeout(5)
+
+            payload = json.loads(
+                self.rfile.read(length)
+            )
+
+            if not isinstance(payload, dict):
+
+                raise ValueError("Invalid payload")
+
+            if set(payload) != {"domain", "authorized"}:
+
+                raise ValueError("Invalid fields")
+
+            if payload["authorized"] is not True:
+
+                self.send_json(
+                    403,
+                    {"error": "Authorization required"}
+                )
+                return
+
+            report = ORACULUM.lookup(
+                payload["domain"]
+            )
+
+            self.send_json(200, report)
+
+        except ServiceError as error:
+
+            self.send_json(
+                error.status,
+                {"error": str(error)}
+            )
+
+        except (ValueError, TypeError):
+
+            self.send_json(
+                400,
+                {"error": "Invalid request"}
+            )
+
+        except TimeoutError:
+
+            self.close_connection = True
 
     def do_GET(self):
 
@@ -204,5 +298,18 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--oraculum-live" in sys.argv:
+
+        if not sys.stdin.isatty():
+            raise SystemExit(
+                "Interactive terminal required"
+            )
+
+        ORACULUM.enable(
+            getpass.getpass(
+                "VirusTotal API key: "
+            )
+        )    
     main()
+    
 
