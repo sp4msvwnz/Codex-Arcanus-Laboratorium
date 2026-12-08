@@ -1,0 +1,25 @@
+# Environment Var. & Credentials for the project
+
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+
+# Private Network information
+logs/
+*.log
+*.pcap
+*.pcapng
+
+
+# Python generated files
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS generated files
+.DS_Store
