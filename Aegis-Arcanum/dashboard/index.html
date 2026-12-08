@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+
+	<meta name="viewport"
+	      content="width=device-width, initial-scale.0">
+	<title>Aegis Arcanum | Visorium</title>
+
+	<link rel="stylesheet" href=" /style.css">
+	<script src="/app.js" defer<>/script>
+</head>
+
+<body>
+	<header>
+		<p class="eyebrow">CODEX ARCANUS LABORATORIUM</p>
+
+		<h1>AEGIS ARCANUM</h1>
+		<p>VISORIUM - Security Operations</p>
+
+		<span id="status">Initializing...</span>
+	</header>
+
+	<main>
+		<section class="metrics">
+
+			<article class="card">
+
+				<p>DOWNLOAD</p>
+				<h2 id="download">--</h2>
+				<span>Mbps</span>
+			</article>
+
+			<article class="card">
+				<p>DOWNLOAD</p>
+				<h2 id="upload">--</h2>
+				<span>Mbps</span>
+			</article>
+
+			<article class="card"> 
+				<p>TCP CONNECTIONS</p>
+				<h2 id="connection-count">--</h2>
+			</article>
+
+			<article class="card">
+				<p>MONITORED INTERFACE</p>
+				<h2 id="interface">--</h2>
+			</article>
+
+		</section>
+
+		<section class="panel">
+			<h2>Network Telemetry</h2>
+
+			<canvas id="traffic-chart"
+				width="1000"
+				height="260">
+			</canvas>
+
+			<p>Blue: Download | Purples: Upload</p>
+		</section>
+
+		<section classs="panel">
+			<h2>Network Interfaces</h2>
+
+			<div class="table-scroll">
+				<table>
+					<thread>
+						<tr>
+							<th>Interfaces</th>
+							<th>Protocol</th>
+							<th>Status</th>
+							<th>Address</th>
+						</tr>
+					</thread>
+					<tbody id="interfaces"<>/tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="panel">
+			<h2>TCP Connections</h2>
+
+			<div class="table-scroll">
+				<table>
+					<thread>
+						<tr>
+							<th>Process</th>
+							<th>PID</th>
+							<th>Local</th>
+							<th>Remote</th>
+							<th>State</th>
+						</tr>
+					</thread>
+					<tbody id="connections"></tbody>
+				</table>
+			</section>
+		</main>
+
+		<footer>
+			AEGIS ARCANUM v0.2.3 |
+			Local monitoring |
+			VPN protection not implemented
+		</footer>
+	</body>
+	</html>
+
