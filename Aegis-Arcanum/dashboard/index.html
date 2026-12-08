@@ -1,107 +1,113 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-	<meta name="viewport"
-	      content="width=device-width, initial-scale.0">
-	<title>Aegis Arcanum | Visorium</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-	<link rel="stylesheet" href=" /style.css">
-	<script src="/app.js" defer<>/script>
+    <title>Aegis Arcanum | Visorium</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
 </head>
 
 <body>
-	<header>
-		<p class="eyebrow">CODEX ARCANUS LABORATORIUM</p>
 
-		<h1>AEGIS ARCANUM</h1>
-		<p>VISORIUM - Security Operations</p>
+    <header>
+        <p class="eyebrow">CODEX ARCANUS LABORATORIUM</p>
 
-		<span id="status">Initializing...</span>
-	</header>
+        <h1>AEGIS ARCANUM</h1>
+        <p>VISORIUM — Security Operations</p>
 
-	<main>
-		<section class="metrics">
+        <span id="status">Initializing...</span>
+    </header>
 
-			<article class="card">
+    <main>
 
-				<p>DOWNLOAD</p>
-				<h2 id="download">--</h2>
-				<span>Mbps</span>
-			</article>
+        <section class="metrics">
 
-			<article class="card">
-				<p>DOWNLOAD</p>
-				<h2 id="upload">--</h2>
-				<span>Mbps</span>
-			</article>
+            <article class="card">
+                <p>DOWNLOAD</p>
+                <h2 id="download">--</h2>
+                <span>Mbps</span>
+            </article>
 
-			<article class="card"> 
-				<p>TCP CONNECTIONS</p>
-				<h2 id="connection-count">--</h2>
-			</article>
+            <article class="card">
+                <p>UPLOAD</p>
+                <h2 id="upload">--</h2>
+                <span>Mbps</span>
+            </article>
 
-			<article class="card">
-				<p>MONITORED INTERFACE</p>
-				<h2 id="interface">--</h2>
-			</article>
+            <article class="card">
+                <p>TCP CONNECTIONS</p>
+                <h2 id="connection-count">--</h2>
+            </article>
 
-		</section>
+            <article class="card">
+                <p>MONITORED INTERFACE</p>
+                <h2 id="interface">--</h2>
+            </article>
 
-		<section class="panel">
-			<h2>Network Telemetry</h2>
+        </section>
 
-			<canvas id="traffic-chart"
-				width="1000"
-				height="260">
-			</canvas>
+        <section class="panel">
+            <h2>Network Telemetry</h2>
 
-			<p>Blue: Download | Purples: Upload</p>
-		</section>
+            <canvas id="traffic-chart"
+                    width="1000"
+                    height="260">
+            </canvas>
 
-		<section classs="panel">
-			<h2>Network Interfaces</h2>
+            <p>Blue: Download | Purple: Upload</p>
+        </section>
 
-			<div class="table-scroll">
-				<table>
-					<thread>
-						<tr>
-							<th>Interfaces</th>
-							<th>Protocol</th>
-							<th>Status</th>
-							<th>Address</th>
-						</tr>
-					</thread>
-					<tbody id="interfaces"<>/tbody>
-				</table>
-			</div>
-		</section>
+        <section class="panel">
+            <h2>Network Interfaces</h2>
 
-		<section class="panel">
-			<h2>TCP Connections</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Interface</th>
+                            <th>Protocol</th>
+                            <th>Status</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody id="interfaces"></tbody>
+                </table>
+            </div>
+        </section>
 
-			<div class="table-scroll">
-				<table>
-					<thread>
-						<tr>
-							<th>Process</th>
-							<th>PID</th>
-							<th>Local</th>
-							<th>Remote</th>
-							<th>State</th>
-						</tr>
-					</thread>
-					<tbody id="connections"></tbody>
-				</table>
-			</section>
-		</main>
+        <section class="panel">
+            <h2>TCP Connections</h2>
 
-		<footer>
-			AEGIS ARCANUM v0.2.3 |
-			Local monitoring |
-			VPN protection not implemented
-		</footer>
-	</body>
-	</html>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>PID</th>
+                            <th>Local</th>
+                            <th>Remote</th>
+                            <th>State</th>
+                        </tr>
+                    </thead>
+                    <tbody id="connections"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        AEGIS ARCANUM v0.2.3 |
+        Local monitoring |
+        VPN protection not implemented
+    </footer>
+
+</body>
+</html>
 
