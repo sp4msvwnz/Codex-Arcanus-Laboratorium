@@ -43,3 +43,5 @@ logs/
 build/
 __pycache__/
 *.pyc
+# Python virtual environment
+.venv/
