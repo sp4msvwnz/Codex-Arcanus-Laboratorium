@@ -17,7 +17,7 @@ all: $(TARGETS)
 $(BUILD):
 	mkdir -p $(BUILD)
 
-$(BUILD)/oculus: $(NATIVE)/interface.c | $(BUILD)
+$(BUILD)/oculus: $(NATIVE)/interface.c $(NATIVE)/network.h | $(BUILD)
 	$(CC) $(CFLAGS) $< -o $@
 
 $(BUILD)/traffic: $(NATIVE)/traffic.c $(NATIVE)/network.h | $(BUILD)
