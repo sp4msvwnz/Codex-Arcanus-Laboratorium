@@ -45,3 +45,13 @@ __pycache__/
 *.pyc
 # Python virtual environment
 .venv/
+# UMBRA - Private VPN configuration
+vpn/private/
+vpn/configs/
+*.conf
+*.key
+*.pem
+*.psk
+
+# Private network diagnostics
+logs/
