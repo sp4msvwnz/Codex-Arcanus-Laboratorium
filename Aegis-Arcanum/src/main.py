@@ -4,7 +4,7 @@ from datetime import datetime
 
 from network import get_public_ip, get_gateway
 from security import get_firewall_status
-
+from monitor import monitor
 
 def main():
     parser = argparse.ArgumentParser()
@@ -13,7 +13,16 @@ def main():
             action="store_true",
             help="Query an external public IP service"
     )
+    parser.add_argument(
+            "--watch",
+            action="store_true",
+            help="Activate Custos network monitoring")
+
     args = parser.parse_args()
+
+    if args.watch:
+        monitor()
+        return
 
     print("=" * 48)
     print("          AEGIS ARCANUM")
