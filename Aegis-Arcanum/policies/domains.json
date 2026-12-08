@@ -1,0 +1,7 @@
+{
+    "blocked_domains": [
+        "blocked.test",
+        "tracking.test",
+        "malware.test"
+    ]
+}
