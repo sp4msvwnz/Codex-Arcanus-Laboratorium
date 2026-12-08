@@ -53,6 +53,38 @@ def get_traffic(interface="en0"):
 
     return json.loads(result.stdout)
 
+def get_connections():
+    """Retrieve native TCP connection information."""
+
+    executable = BUILD / "connections"
+
+    if not executable.is_file():
+        raise FileNotFoundError(
+            "Connections executable missing. Run make."
+        )
+
+    result = subprocess.run(
+        [str(executable), "--json"],
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=True
+    )
+
+    data = json.loads(result.stdout)
+
+    return data["connections"]
+
+def get_snapshot(interface="en0"):
+    """Combine native Oculus network information."""
+
+    return {
+        "module": "Oculus",
+        "interfaces": get_interfaces(),
+        "traffic": get_traffic(interface),
+        "connections": get_connections()
+    }
+
 def main():
 
     print("=" * 48)

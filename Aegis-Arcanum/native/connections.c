@@ -1,6 +1,7 @@
 
 #define _DARWIN_C_SOURCE
-
+#include <stdbool.h>
+#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -14,7 +15,32 @@
 #define MAX_PIDS 4096
 
 
-static void inspect_process(int pid)
+static void json_string(const char *value)
+{
+    putchar('"');
+
+    for (const unsigned char *p =
+         (const unsigned char *) value; *p; p++)
+    {
+        if (*p == '"' || *p == '\\')
+        {
+            putchar('\\');
+            putchar(*p);
+        }
+        else if (*p < 32)
+        {
+            printf("\\u%04x", (unsigned int) *p);
+        }
+        else
+        {
+            putchar(*p);
+        }
+    }
+
+    putchar('"');
+}
+
+static void inspect_process(int pid, bool json_mode, bool *first)
 {
     char name[256] = "Unknown";
 
@@ -154,37 +180,79 @@ static void inspect_process(int pid)
         unsigned int remote_port =
             ntohs((uint16_t) ip->insi_fport);
 
-        printf(
-            "\nProcess: %s\n"
-            "PID:     %d\n"
-            "Local:   [%s]:%u\n"
-            "Remote:  [%s]:%u\n"
-            "State:   %s\n",
-            name,
-            pid,
-            local,
-            local_port,
-            remote,
-            remote_port,
-            state
-        );
+         
+if (json_mode)
+{
+    if (!(*first))
+    {
+        printf(",\n");
     }
+
+    printf("  {\"pid\":%d,", pid);
+
+    printf("\"process\":");
+    json_string(name);
+
+    printf(",\"local_address\":");
+    json_string(local);
+
+    printf(",\"local_port\":%u", local_port);
+
+    printf(",\"remote_address\":");
+    json_string(remote);
+
+    printf(",\"remote_port\":%u", remote_port);
+
+    printf(",\"state\":");
+    json_string(state);
+
+    printf("}");
+
+    *first = false;
+}
+else
+{
+    printf(
+        "\nProcess: %s\n"
+        "PID:     %d\n"
+        "Local:   [%s]:%u\n"
+        "Remote:  [%s]:%u\n"
+        "State:   %s\n",
+        name,
+        pid,
+        local,
+        local_port,
+        remote,
+        remote_port,
+        state
+    );
+}
+   }
 
     free(fds);
 }
 
 
-int main(void)
+
+int main(int argc, char *argv[])
 {
+    bool json_mode = false;
+    bool first = true;
+
+    if (argc == 2 &&
+        strcmp(argv[1], "--json") == 0)
+    {
+        json_mode = true;
+    }
+    else if (argc != 1)
+    {
+        fprintf(stderr,
+                "Usage: %s [--json]\n", argv[0]);
+
+        return EXIT_FAILURE;
+    }
+
     int pids[MAX_PIDS] = {0};
-
-    printf("========================================\n");
-    printf("          AEGIS ARCANUM\n");
-    printf("          OCULUS CONNECTIONS\n");
-    printf("========================================\n");
-
-    printf("Mode: Read-only socket inspection\n");
-    printf("Scope: Current user processes\n");
 
     int bytes = proc_listpids(
         PROC_UID_ONLY,
@@ -207,6 +275,21 @@ int main(void)
                 "[NOTICE] Process list may be incomplete.\n");
     }
 
+    if (json_mode)
+    {
+        printf("{\"module\":\"Oculus\","
+               "\"connections\":[\n");
+    }
+    else
+    {
+        printf("====================================\n");
+        printf("        AEGIS ARCANUM\n");
+        printf("        OCULUS CONNECTIONS\n");
+        printf("====================================\n");
+        printf("Mode: Read-only inspection\n");
+        printf("Scope: Current user processes\n");
+    }
+
     size_t count =
         (size_t) bytes / sizeof(pids[0]);
 
@@ -214,11 +297,22 @@ int main(void)
     {
         if (pids[i] > 0)
         {
-            inspect_process(pids[i]);
+            inspect_process(
+                pids[i],
+                json_mode,
+                &first
+            );
         }
     }
 
-    printf("\n[OCULUS] Inspection complete.\n");
+    if (json_mode)
+    {
+        printf("\n]}\n");
+    }
+    else
+    {
+        printf("\n[OCULUS] Inspection complete.\n");
+    }
 
     return EXIT_SUCCESS;
 }
