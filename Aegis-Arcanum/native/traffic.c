@@ -1,6 +1,4 @@
-
 #define _DARWIN_C_SOURCE
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -11,16 +9,7 @@
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <sys/socket.h>
-
-#define SAMPLE_INTERVAL 1
-
-typedef struct
-{
-    uint64_t rx_bytes;
-    uint64_t tx_bytes;
-    double timestamp;
-
-} TrafficStats;
+#include "network.h"
 
 
 bool get_traffic(const char *interface,
