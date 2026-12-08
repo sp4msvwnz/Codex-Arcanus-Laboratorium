@@ -28,3 +28,18 @@ venv/
 build/
 *.o
 *.dSYM/
+# Credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Private intelligence and network logs
+logs/
+*.log
+
+# Generated artifacts
+build/
+__pycache__/
+*.pyc
