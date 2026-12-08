@@ -29,3 +29,18 @@ $(BUILD)/connections: $(NATIVE)/connections.c | $(BUILD)
 test:
 	python3 -m unittest discover -s tests -v
 
+
+JAVA_BUILD = $(BUILD)/java
+
+JAVAC = javac
+
+.PHONY: java
+
+java: $(JAVA_BUILD)/SecurityAnalyzer.class
+
+$(JAVA_BUILD):
+	mkdir -p $(JAVA_BUILD)
+
+$(JAVA_BUILD)/SecurityAnalyzer.class: analytics/SecurityAnalyzer.java | $(JAVA_BUILD)
+	$(JAVAC) -Xlint:all -d $(JAVA_BUILD) $<
+

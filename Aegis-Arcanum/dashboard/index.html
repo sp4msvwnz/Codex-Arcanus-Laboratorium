@@ -100,10 +100,70 @@
             </div>
         </section>
 
+<section class="panel">
+
+    <p class="eyebrow">
+        ARCHIVUM INTELLIGENCE ENGINE
+    </p>
+
+    <h2>Security Analysis</h2>
+
+    <p id="security-status">
+        Awaiting security analysis...
+    </p>
+
+    <div class="metrics">
+
+        <article class="card">
+            <p>ESTABLISHED</p>
+            <h2 id="security-established">--</h2>
+        </article>
+
+        <article class="card">
+            <p>LISTENING</p>
+            <h2 id="security-listeners">--</h2>
+        </article>
+
+        <article class="card">
+            <p>LOOPBACK</p>
+            <h2 id="security-loopback">--</h2>
+        </article>
+
+        <article class="card">
+            <p>REVIEW REQUIRED</p>
+            <h2 id="security-findings">--</h2>
+        </article>
+
+    </div>
+
+    <h3>Security Findings</h3>
+
+    <div class="table-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Rule</th>
+                    <th>Process</th>
+                    <th>PID</th>
+                    <th>Port</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+
+            <tbody id="security-table"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
     </main>
 
     <footer>
-        AEGIS ARCANUM v0.2.3 |
+        AEGIS ARCANUM v0.2.4 |
         Local monitoring |
         VPN protection not implemented
     </footer>

@@ -122,3 +122,36 @@ footer {
     font-size: 11px;
 }
 
+/* ARCHIVUM SECURITY INTELLIGENCE */
+
+.security-normal {
+    color: #9ece6a;
+    font-size: 13px;
+}
+
+.security-warning {
+    color: #e0af68;
+    font-size: 13px;
+}
+
+#security-findings {
+    color: #e0af68;
+}
+
+#security-established {
+    color: #7aa2f7;
+}
+
+#security-loopback {
+    color: #9ece6a;
+}
+
+#security-table td:first-child {
+    color: #e0af68;
+    font-weight: bold;
+}
+
+#security-table td:last-child {
+    color: #a9b1d6;
+}
+

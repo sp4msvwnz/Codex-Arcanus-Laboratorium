@@ -1,11 +1,11 @@
 
 import json
-
+import subprocess
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 from http.server import ThreadingHTTPServer
 from threading import Lock
-
+from archivum import analyze_connections
 from oculus import get_snapshot
 
 
@@ -72,8 +72,14 @@ class VisoriumHandler(BaseHTTPRequestHandler):
 
             try:
                 snapshot = get_snapshot()
-                self.send_json(200, snapshot)
+                
+                try: 
+                    snapshot["security"] = analyze_connections(snapshot["connections"])
 
+                except (OSError, subprocess.SubprocessError, ValueError,KeyError, TypeError):
+
+                    snapshot["security"] = { "error": "Archivum analysis unavailable" }
+                self.send_json(200, snapshot)
             except Exception:
                 self.send_json(
                     500,

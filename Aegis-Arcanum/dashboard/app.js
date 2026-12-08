@@ -160,6 +160,100 @@ function updateDashboard(data) {
 }
 
 
+function updateSecurity(report, connections = []) {
+
+    const fields = [
+        "security-established",
+        "security-listeners",
+        "security-loopback",
+        "security-findings"
+    ];
+
+    if (!report ||
+        report.error ||
+        !Array.isArray(report.findings)) {
+
+        for (const id of fields) {
+            element(id).textContent = "--";
+        }
+
+        element("security-status").textContent =
+            "ARCHIVUM | Analysis unavailable";
+
+        element("security-status").className =
+            "security-warning";
+
+        updateTable("security-table", []);
+
+        return;
+    }
+
+    element("security-established").textContent =
+        report.established;
+
+    element("security-listeners").textContent =
+        report.listeners;
+
+    element("security-loopback").textContent =
+        report.loopback_listeners;
+
+    element("security-findings").textContent =
+        report.findings.length;
+
+    const rows = report.findings.map(finding => {
+
+        const connection = connections.find(
+            item =>
+                item.pid === finding.pid &&
+                item.local_port === finding.port &&
+                item.state === "LISTEN"
+        );
+
+        const process =
+            connection?.process ?? "Unknown";
+
+        let recommendation;
+
+        if (finding.rule === "WILDCARD_LISTENER") {
+
+            recommendation =
+                "Review potential network exposure";
+
+        } else {
+
+            recommendation =
+                "Verify intended network access";
+        }
+
+        return [
+            finding.rule,
+            process,
+            finding.pid,
+            finding.port,
+            recommendation
+        ];
+    });
+
+    updateTable("security-table", rows);
+
+    const status = element("security-status");
+
+    if (report.findings.length === 0) {
+
+        status.textContent =
+            "No matching exposure findings";
+
+        status.className = "security-normal";
+
+    } else {
+
+        status.textContent =
+            `${report.findings.length} socket(s) require review`;
+
+        status.className = "security-warning";
+    }
+}
+
 async function refresh() {
 
     try {
@@ -182,6 +276,7 @@ async function refresh() {
         const data = await response.json();
 
         updateDashboard(data);
+	updateSecurity(data.security, data.connections);
 
         element("status").textContent =
             "MONITORING | " +
@@ -193,7 +288,7 @@ async function refresh() {
             "OFFLINE | Measurements may be outdated";
 
         console.error(error);
-
+	updateSecurity(null);
     } finally {
 
         setTimeout(refresh, REFRESH_INTERVAL);
