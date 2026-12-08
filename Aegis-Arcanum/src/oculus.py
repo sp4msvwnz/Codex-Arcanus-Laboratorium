@@ -29,6 +29,30 @@ def get_interfaces():
 
     return data["interfaces"]
 
+def get_traffic(interface="en0"):
+    """Retrieve native network traffic telemetry."""
+
+    executable = BUILD / "traffic"
+
+    if not executable.is_file():
+        raise FileNotFoundError(
+            "Traffic executable missing. Run make."
+        )
+
+    result = subprocess.run(
+        [
+            str(executable),
+            "--json",
+            interface
+        ],
+        capture_output=True,
+        text=True,
+        timeout=5,
+        check=True
+    )
+
+    return json.loads(result.stdout)
+
 def main():
 
     print("=" * 48)

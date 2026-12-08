@@ -88,37 +88,48 @@ double calculate_mbps(uint64_t previous,
 }
 
 
+
 int main(int argc, char *argv[])
 {
-    const char *interface =
-        argc > 1 ? argv[1] : "en0";
+    bool json_mode = false;
+
+    const char *interface = DEFAULT_INTERFACE;
+
+    for (int i = 1; i < argc; i++)
+    {
+        if (strcmp(argv[i], "--json") == 0)
+        {
+            json_mode = true;
+        }
+        else
+        {
+            interface = argv[i];
+        }
+    }
 
     TrafficStats previous = {0};
     TrafficStats current = {0};
 
-    printf("========================================\n");
-    printf("          AEGIS ARCANUM\n");
-    printf("          OCULUS TELEMETRY\n");
-    printf("========================================\n");
-
-    printf("Interface: %s\n", interface);
-    printf("Interval:  %d second(s)\n", SAMPLE_INTERVAL);
-    printf("Mode:      Read-only monitoring\n");
-    printf("Press CTRL+C to stop.\n\n");
-
     if (!get_traffic(interface, &previous))
     {
         fprintf(stderr,
-                "[ERROR] Cannot inspect interface: %s\n",
+                "[ERROR] Interface unavailable: %s\n",
                 interface);
 
         return EXIT_FAILURE;
     }
 
-    printf("%-12s %-15s %-15s\n",
-           "Interface", "RX (Mbps)", "TX (Mbps)");
+    if (!json_mode)
+    {
+        printf("====================================\n");
+        printf("       AEGIS ARCANUM - OCULUS\n");
+        printf("====================================\n");
+        printf("Interface: %s\n", interface);
+        printf("Press CTRL+C to stop.\n\n");
 
-    printf("----------------------------------------\n");
+        printf("%-12s %-15s %-15s\n",
+               "Interface", "RX (Mbps)", "TX (Mbps)");
+    }
 
     while (true)
     {
@@ -139,7 +150,8 @@ int main(int argc, char *argv[])
             current.rx_bytes < previous.rx_bytes ||
             current.tx_bytes < previous.tx_bytes)
         {
-            printf("[NOTICE] Counter reset or wrap.\n");
+            fprintf(stderr,
+                    "[NOTICE] Counter reset or wrap.\n");
 
             previous = current;
             continue;
@@ -156,6 +168,26 @@ int main(int argc, char *argv[])
             current.tx_bytes,
             elapsed
         );
+
+        if (json_mode)
+        {
+            printf(
+                "{\"interface\":\"%s\","
+                "\"rx_bytes\":%llu,"
+                "\"tx_bytes\":%llu,"
+                "\"download_mbps\":%.6f,"
+                "\"upload_mbps\":%.6f,"
+                "\"elapsed_seconds\":%.6f}\n",
+                interface,
+                (unsigned long long) current.rx_bytes,
+                (unsigned long long) current.tx_bytes,
+                download,
+                upload,
+                elapsed
+            );
+
+            return EXIT_SUCCESS;
+        }
 
         printf("%-12s %-15.3f %-15.3f\n",
                interface, download, upload);
